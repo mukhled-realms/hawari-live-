@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مرصد — تجربة المستودع والأرشيف التاريخي</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #18202a;
+      --muted: #5c6775;
+      --primary: #0f6cbd;
+      --primary-soft: #e8f2fc;
+      --accent: #137333;
+      --accent-soft: #e6f4ea;
+      --warn: #9a6700;
+      --warn-soft: #fff8c5;
+      --danger: #b3261e;
+      --danger-soft: #fce8e6;
+      --border: #e2e6ec;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand h1 { margin: 0; font-size: 1.2rem; font-weight: 800; }
+    .brand p { margin: 2px 0 0; font-size: 0.84rem; color: var(--muted); }
+    .nav-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    button, .btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    button.primary, .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    button.success { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button.warn { background: var(--warn-soft); border-color: #d4a72c; color: var(--warn); }
+    button.danger { background: var(--danger-soft); border-color: #f3c2be; color: var(--danger); }
+    button.active { outline: 2px solid var(--primary); background: var(--primary-soft); }
+    main {
+      max-width: 1160px;
+      margin: 20px auto;
+      padding: 0 16px 48px;
+      display: grid;
+      gap: 18px;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .panel-title { margin: 0 0 10px; font-size: 1.05rem; font-weight: 700; }
+    .muted { color: var(--muted); font-size: 0.88rem; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    input, select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+    .toolbar input { flex: 1 1 220px; }
+    .toolbar select { width: auto; min-width: 150px; }
+    .quick-add {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr auto;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    @media (max-width: 760px) {
+      .quick-add { grid-template-columns: 1fr; }
+    }
+    .grid-products {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+    }
+    .prod-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      background: #fcfcfd;
+    }
+    .prod-name { font-weight: 700; font-size: 0.95rem; margin: 0; }
+    .prod-meta { font-size: 0.78rem; color: var(--muted); }
+    .prod-price { font-weight: 800; color: var(--accent); font-size: 1rem; }
+    .prod-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .policy-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .status-box {
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-top: 10px;
+      white-space: pre-line;
+    }
+    .history-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #fafbfc;
+    }
+    .gold-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+    }
+    .gold-card {
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 12px;
+      background: #fffdf7;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 2.2fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>مرصد</h1>
+        <p>تجربة تشغيل سريعة + أرشيف تاريخي للسحبات + تحكم بنقرة واحدة</p>
+      </div>
+      <div class="nav-actions">
+        <button id="tabCatalogBtn" class="primary active" onclick="switchView('catalog')">الكتالوج والطلب</button>
+        <button id="tabHistoryBtn" onclick="switchView('history')">الأرشيف التاريخي</button>
+        <button id="tabAgentBtn" onclick="switchView('agent')">بوابة المندوب</button>
+        <button id="tabGoldBtn" onclick="switchView('gold')">عروق الذهب</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- القسم 1: الكتالوج + أزرار النقرة الواحدة + السلة + مكتب السرعة -->
+    <section id="viewCatalog" class="two-col">
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+          <h2 class="panel-title" style="margin:0;">المنتجات والتحكم السريع</h2>
+          <span id="dbStatus" class="badge">جاهز للتجربة</span>
+        </div>
+        <p class="muted" style="margin-top:0;">عدّل السعر، أو أزل منتجاً، أو أضف منتجاً جديداً بنقرة واحدة؛ وكل سحبة/تحديث يُحفظ في الأرشيف التاريخي.</p>
+
+        <!-- إضافة منتج جديد بنقرة واحدة -->
+        <div class="quick-add">
+          <input id="newProdName" type="text" placeholder="اسم المنتج الجديد..." />
+          <input id="newProdPrice" type="number" step="0.01" placeholder="السعر (ر.س)" />
+          <input id="newProdBarcode" type="text" placeholder="الباركود (اختياري)" />
+          <button class="success" onclick="quickAddProduct()">+ إضافة منتج</button>
+        </div>
+
+        <div class="toolbar">
+          <input id="searchInput" type="text" placeholder="ابحث بالاسم أو الباركود..." oninput="renderProducts()" />
+          <select id="categoryFilter" onchange="renderProducts()">
+            <option value="ALL">كل الأقسام</option>
+          </select>
+          <button onclick="saveSnapshotToHistory('لقطة سريعة من الكتالوج')">حفظ لقطة في التاريخي</button>
+        </div>
+
+        <div id="productsGrid" class="grid-products"></div>
+      </div>
+
+      <div style="display:grid; gap:18px;">
+        <!-- سلة الطلب والتواصل مع المندوب -->
+        <div class="panel">
+          <h2 class="panel-title">سلة الطلب والمندوب</h2>
+          <div id="cartItems" class="muted">لا توجد أصناف مضافة بعد.</div>
+          <div style="margin-top:12px; font-weight:800; font-size:1rem;">
+            الإجمالي: <span id="cartTotal">0.00</span> ر.س
+          </div>
+
+          <div style="margin-top:10px;">
+            <label class="muted" style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+              <input id="cashReadyCheck" type="checkbox" style="width:auto;" />
+              <span>تأكيد توفر المبلغ كاش عند الاستلام (وإلا يحق للمندوب الإلغاء فوراً)</span>
+            </label>
+          </div>
+
+          <div style="margin-top:10px;">
+            <select id="agentSelect">
+              <option value="مندوب متاح #1">مندوب متاح #1</option>
+              <option value="مندوب متاح #2">مندوب متاح #2</option>
+              <option value="مندوب تنسيق وعمالة">مندوب تنسيق وعمالة</option>
+            </select>
+          </div>
+
+          <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="success" style="flex:1;" onclick="prepareDispatchMessage()">تجهيز الطلب للمندوب</button>
+            <button class="danger" onclick="clearCart()">تفريغ</button>
+          </div>
+
+          <div id="dispatchOutput" class="status-box hidden"></div>
+        </div>
+
+        <!-- بطاقة مكتب السرعة للخدمات الرقمية -->
+        <div class="panel">
+          <span class="badge">خدمة مستقلة</span>
+          <h2 class="panel-title" style="margin-top:8px;">مكتب السرعة للخدمات الرقمية</h2>
+          <p class="muted">مسار مستقل للخدمات الرقمية عبر واتساب الأستاذ همام، دون خلطه بطلبات الكاش والتوريد.</p>
+          <a class="btn primary" target="_blank" rel="noopener"
+             href="https://wa.me/966500000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%85%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%B3%D8%B1%D8%B9%D8%A9%20%D9%84%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A%D8%A9">
+            تواصل مع مكتب السرعة (واتساب)
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- القسم 2: الأرشيف التاريخي للسحبات -->
+    <section id="viewHistory" class="panel hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h2 class="panel-title" style="margin:0;">القاعدة التاريخية للسحبات</h2>
+        <button class="primary" onclick="saveSnapshotToHistory('حفظ نسخة تاريخية جديدة')">+ حفظ نسخة الآن</button>
+      </div>
+      <p class="muted">كل مرة تحفظ فيها لقطة أو سحبة، تُسجَّل هنا بتاريخها وعدد منتجاتها ويمكنك استعادتها بنقرة واحدة.</p>
+      <div id="historyList" style="margin-top:12px;"></div>
+    </section>
+
+    <!-- القسم 3: بوابة المندوب -->
+    <section id="viewAgent" class="panel hidden">
+      <h2 class="panel-title">بوابة المندوب والسياسة والإلغاء</h2>
+      <div class="policy-box">
+        <strong>السياسة المختصرة عند الدخول:</strong>
+        <ul style="margin:8px 0 0; padding-right:18px;">
+          <li>وفّر الطلب، خذ نسبتك بوضوح، وسلّم صافي الكاش المستحق في الموعد المحدد.</li>
+          <li>شغّل مخك ونسّق مع عمالة أخرى لتكبير حجم الطلبات وزيادة الربح لك ولهم.</li>
+          <li>إذا لم يكن المبلغ متوفراً، يحق لك إلغاء الطلب بوضوح ومباشرة دون حرج.</li>
+          <li>لا تُعرض بيانات المالك الخاصة في الواجهة.</li>
+        </ul>
+        <label style="display:flex; align-items:center; gap:8px; margin-top:10px; cursor:pointer; font-weight:700;">
+          <input id="agreePolicyCheck" type="checkbox" style="width:auto;" onchange="toggleAgentWorkspace()" />
+          <span>أوافق على السياسة وأفتح شاشة المندوب</span>
+        </label>
+      </div>
+
+      <div id="agentWorkspace" class="hidden">
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:12px;">
+          <div>
+            <label class="muted">رمز المندوب:</label>
+            <input id="agentCodeInput" type="text" placeholder="مثال: D-01" />
+          </div>
+          <div>
+            <label class="muted">إجمالي الطلب (ر.س):</label>
+            <input id="orderAmountInput" type="number" step="0.01" placeholder="0.00" oninput="calcAgentNet()" />
+          </div>
+          <div>
+            <label class="muted">نسبة المندوب (%):</label>
+            <input id="agentCommissionInput" type="number" step="0.1" value="10" oninput="calcAgentNet()" />
+          </div>
+        </div>
+
+        <div class="status-box">
+          نسبة المندوب: <strong id="commValue">0.00</strong> ر.س | الصافي المستحق: <strong id="netCashValue">0.00</strong> ر.س
+        </div>
+
+        <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="primary" onclick="agentAction('رد: أستلم وأوفّر الطلب')">أستلم وأوفّر</button>
+          <button class="success" onclick="agentAction('تم التوفير وتجهيز الكاش')">تم التوفير</button>
+          <button class="danger" onclick="agentAction('إلغاء الطلب: المبلغ غير متوفر')">إلغاء (المبلغ غير متوفر)</button>
+        </div>
+        <div id="agentLog" class="status-box hidden"></div>
+      </div>
+    </section>
+
+    <!-- القسم 4: عروق الذهب -->
+    <section id="viewGold" class="panel hidden">
+      <h2 class="panel-title">عروق الذهب — مساحة مرنة للأفكار والمنتجات المختارة</h2>
+      <p class="muted">مساحة جاهزة لإضافة الأفكار والمنتجات والروابط التي تلتقطها لاحقاً دون إرباك الكتالوج الأساسي.</p>
+      <div id="goldGrid" class="gold-grid"></div>
+    </section>
+  </main>
+
+  <script>
+    const CFG = {
+      supabaseUrl: "",
+      supabaseKey: "",
+      table: "marsad_products_v3",
+      historyKey: "marsad_history_snapshots_v1"
+    };
+
+    const GOLD_ITEMS = [
+      { title: "عرق ذهب #1", note: "مساحة مخصصة لإضافة فكرة أو منتج أو رابط جديد لاحقاً.", tag: "مرن" },
+      { title: "عرق ذهب #2", note: "مفصولة عن الكتالوج اليومي للحفاظ على بساطة التشغيل.", tag: "جاهز للإضافة" }
+    ];
+
+    let products = [
+      { id: "p1", name: "حليب طازج كامل الدسم 1 لتر", price: 7.5, barcode: "6281001001", category: "ألبان" },
+      { id: "p2", name: "زيت نباتي للطبخ 1.5 لتر", price: 19.0, barcode: "6281001002", category: "زيوت" },
+      { id: "p3", name: "سكر ناعم 2 كجم", price: 11.0, barcode: "6281001003", category: "أساسيات" }
+    ];
+    let cart = [];
+
+    function switchView(view) {
+      const map = {
+        catalog: ["viewCatalog", "tabCatalogBtn"],
+        history: ["viewHistory", "tabHistoryBtn"],
+        agent: ["viewAgent", "tabAgentBtn"],
+        gold: ["viewGold", "tabGoldBtn"]
+      };
+      Object.entries(map).forEach(([k, [secId, btnId]]) => {
+        document.getElementById(secId).classList.toggle("hidden", k !== view);
+        document.getElementById(btnId).classList.toggle("active", k === view);
+      });
+      if (view === "history") renderHistory();
+    }
+
+    async function tryLoadSupabaseIfConfigured() {
+      const statusEl = document.getElementById("dbStatus");
+      if (!CFG.supabaseUrl || !CFG.supabaseKey) {
+        statusEl.textContent = "وضع تجربة سريع (بيانات محلية جاهزة)";
+        return;
+      }
+      try {
+        const url = `${CFG.supabaseUrl}/rest/v1/${CFG.table}?select=*&limit=200`;
+        const res = await fetch(url, {
+          headers: { apikey: CFG.supabaseKey, Authorization: `Bearer ${CFG.supabaseKey}` }
+        });
+        if (!res.ok) throw new Error(res.status);
+        const rows = await res.json();
+        if (Array.isArray(rows) && rows.length) {
+          products = rows.map((r, i) => ({
+            id: r.id ?? `sb_${i}`,
+            name: r.name || r.title || "صنف",
+            price: Number(r.price || 0),
+            barcode: r.barcode || r.sku || "—",
+            category: r.category || r.section || "عام"
+          }));
+          statusEl.textContent = `متصل بـ ${CFG.table} (${products.length} صنف)`;
+          saveSnapshotToHistory(`سحب تلقائي من ${CFG.table}`);
+        }
+      } catch (e) {
+        statusEl.textContent = "وضع تجربة محلي (تعذر الاتصال المباشر الآن)";
+      }
+    }
+
+    function populateCategories() {
+      const sel = document.getElementById("categoryFilter");
+      const current = sel.value;
+      const cats = [...new Set(products.map(p => p.category || "عام"))];
+      sel.innerHTML = `<option value="ALL">كل الأقسام</option>` + cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+      if ([...sel.options].some(o => o.value === current)) sel.value = current;
+    }
+
+    function renderProducts() {
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const cat = document.getElementById("categoryFilter").value;
+      const grid = document.getElementById("productsGrid");
+
+      const list = products.filter(p => {
+        const matchQ = !q || String(p.name).toLowerCase().includes(q) || String(p.barcode).toLowerCase().includes(q);
+        const matchCat = cat === "ALL" || (p.category || "عام") === cat;
+        return matchQ && matchCat;
+      });
+
+      if (!list.length) {
+        grid.innerHTML = `<p class="muted">لا توجد منتجات معروضة حالياً.</p>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(p => `
+        <div class="prod-card">
+          <div>
+            <p class="prod-name">${esc(p.name)}</p>
+            <div class="prod-meta">قسم: ${esc(p.category || "عام")} | باركود: ${esc(String(p.barcode || "—"))}</div>
+          </div>
+          <div class="prod-price">${Number(p.price).toFixed(2)} ر.س</div>
+          <div class="prod-actions">
+            <button class="primary" onclick="addToCart('${esc(String(p.id))}')">+ سلة</button>
+            <button class="warn" onclick="quickEditPrice('${esc(String(p.id))}')">تعديل السعر</button>
+            <button class="danger" onclick="quickRemoveProduct('${esc(String(p.id))}')">إزالة</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function quickAddProduct() {
+      const nameInput = document.getElementById("newProdName");
+      const priceInput = document.getElementById("newProdPrice");
+      const barcodeInput = document.getElementById("newProdBarcode");
+      const name = nameInput.value.trim();
+      const price = parseFloat(priceInput.value);
+      const barcode = barcodeInput.value.trim() || "—";
+
+      if (!name || isNaN(price) || price < 0) return;
+      products.unshift({
+        id: "p_" + Date.now(),
+        name,
+        price,
+        barcode,
+        category: "عام"
+      });
+      nameInput.value = "";
+      priceInput.value = "";
+      barcodeInput.value = "";
+      populateCategories();
+      renderProducts();
+      saveSnapshotToHistory(`إضافة منتج: ${name}`);
+    }
+
+    function quickEditPrice(id) {
+      const item = products.find(p => String(p.id) === String(id));
+      if (!item) return;
+      const nextVal = prompt(`أدخل السعر الجديد للمنتج (${item.name}):`, String(item.price));
+      if (nextVal === null) return;
+      const num = parseFloat(nextVal);
+      if (isNaN(num) || num < 0) return;
+      item.price = num;
+      renderProducts();
+      renderCart();
+      saveSnapshotToHistory(`تعديل سعر: ${item.name} إلى ${num.toFixed(2)}`);
+    }
+
+    function quickRemoveProduct(id) {
+      const item = products.find(p => String(p.id) === String(id));
+      const label = item ? item.name : id;
+      products = products.filter(p => String(p.id) !== String(id));
+      cart = cart.filter(c => String(c.id) !== String(id));
+      populateCategories();
+      renderProducts();
+      renderCart();
+      saveSnapshotToHistory(`إزالة منتج: ${label}`);
+    }
+
+    function addToCart(id) {
+      const prod = products.find(p => String(p.id) === String(id));
+      if (!prod) return;
+      const found = cart.find(c => String(c.id) === String(id));
+      if (found) found.qty += 1;
+      else cart.push({ id: prod.id, name: prod.name, price: Number(prod.price), qty: 1 });
+      renderCart();
+    }
+
+    function clearCart() {
+      cart = [];
+      renderCart();
+      const out = document.getElementById("dispatchOutput");
+      out.classList.add("hidden");
+      out.textContent = "";
+    }
+
+    function renderCart() {
+      const box = document.getElementById("cartItems");
+      const totalEl = document.getElementById("cartTotal");
+      if (!cart.length) {
+        box.innerHTML = `<span class="muted">لا توجد أصناف مضافة بعد.</span>`;
+        totalEl.textContent = "0.00";
+        document.getElementById("orderAmountInput").value = "";
+        calcAgentNet();
+        return;
+      }
+      let total = 0;
+      box.innerHTML = cart.map(i => {
+        const sub = i.price * i.qty;
+        total += sub;
+        return `<div style="display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px dashed var(--border);">
+          <span>${esc(i.name)} × ${i.qty}</span>
+          <strong>${sub.toFixed(2)} ر.س</strong>
+        </div>`;
+      }).join("");
+      totalEl.textContent = total.toFixed(2);
+      document.getElementById("orderAmountInput").value = total.toFixed(2);
+      calcAgentNet();
+    }
+
+    function prepareDispatchMessage() {
+      const out = document.getElementById("dispatchOutput");
+      out.classList.remove("hidden");
+      if (!cart.length) {
+        out.textContent = "أضف منتجاً واحداً على الأقل أولاً.";
+        return;
+      }
+      if (!document.getElementById("cashReadyCheck").checked) {
+        out.textContent = "يرجى تأكيد توفر الكاش عند الاستلام، أو الإلغاء بوضوح عند عدم توفره.";
+        return;
+      }
+      const agent = document.getElementById("agentSelect").value;
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0).toFixed(2);
+      const lines = cart.map(i => `• ${i.name} (${i.qty}) = ${(i.price * i.qty).toFixed(2)} ر.س`).join("\n");
+      out.textContent = `رسالة جاهزة لـ (${agent}) — الإجمالي ${total} ر.س:\n${lines}`;
+    }
+
+    function saveSnapshotToHistory(reason) {
+      const raw = localStorage.getItem(CFG.historyKey);
+      const list = raw ? JSON.parse(raw) : [];
+      list.unshift({
+        id: "snap_" + Date.now(),
+        time: new Date().toLocaleString("ar-SA"),
+        reason,
+        count: products.length,
+        items: JSON.parse(JSON.stringify(products))
+      });
+      localStorage.setItem(CFG.historyKey, JSON.stringify(list.slice(0, 30)));
+    }
+
+    function renderHistory() {
+      const container = document.getElementById("historyList");
+      const raw = localStorage.getItem(CFG.historyKey);
+      const list = raw ? JSON.parse(raw) : [];
+      if (!list.length) {
+        container.innerHTML = `<p class="muted">لا توجد نسخ محفوظة في الأرشيف التاريخي بعد.</p>`;
+        return;
+      }
+      container.innerHTML = list.map((snap, idx) => `
+        <div class="history-item">
+          <div>
+            <strong>${esc(snap.reason || "لقطة محفوظة")}</strong><br/>
+            <span class="muted">${esc(snap.time)} — عدد الأصناف: ${Number(snap.count || 0)}</span>
+          </div>
+          <button class="primary" onclick="restoreSnapshot(${idx})">استعادة هذه النسخة</button>
+        </div>
+      `).join("");
+    }
+
+    function restoreSnapshot(idx) {
+      const raw = localStorage.getItem(CFG.historyKey);
+      const list = raw ? JSON.parse(raw) : [];
+      const snap = list[idx];
+      if (!snap || !Array.isArray(snap.items)) return;
+      products = JSON.parse(JSON.stringify(snap.items));
+      populateCategories();
+      renderProducts();
+      switchView("catalog");
+    }
+
+    function toggleAgentWorkspace() {
+      const ok = document.getElementById("agreePolicyCheck").checked;
+      document.getElementById("agentWorkspace").classList.toggle("hidden", !ok);
+      calcAgentNet();
+    }
+
+    function calcAgentNet() {
+      const amt = parseFloat(document.getElementById("orderAmountInput").value) || 0;
+      const pct = parseFloat(document.getElementById("agentCommissionInput").value) || 0;
+      const comm = amt * (pct / 100);
+      const net = Math.max(0, amt - comm);
+      document.getElementById("commValue").textContent = comm.toFixed(2);
+      document.getElementById("netCashValue").textContent = net.toFixed(2);
+    }
+
+    function agentAction(msg) {
+      const code = (document.getElementById("agentCodeInput").value || "مندوب").trim();
+      const net = document.getElementById("netCashValue").textContent;
+      const log = document.getElementById("agentLog");
+      log.classList.remove("hidden");
+      log.textContent = `[${code}] ${msg} — الصافي المرجعي: ${net} ر.س`;
+    }
+
+    function renderGold() {
+      document.getElementById("goldGrid").innerHTML = GOLD_ITEMS.map(g => `
+        <div class="gold-card">
+          <span class="badge">${esc(g.tag)}</span>
+          <h3 style="margin:8px 0 6px; font-size:0.98rem;">${esc(g.title)}</h3>
+          <p class="muted" style="margin:0;">${esc(g.note)}</p>
+        </div>
+      `).join("");
+    }
+
+    function esc(s) {
+      return String(s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    populateCategories();
+    renderProducts();
+    renderGold();
+    saveSnapshotToHistory("بداية الجلسة التجريبية");
+    tryLoadSupabaseIfConfigured();
+  </script>
+</body>
+</html>
