@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مرصد — تجربة المستودع والأرشيف التاريخي</title>
+  <title>مرصد — النسخة التشغيلية والاختبار</title>
   <style>
     :root {
-      --bg: #f6f7f9;
+      --bg: #f5f7fa;
       --card: #ffffff;
-      --text: #18202a;
-      --muted: #5c6775;
+      --text: #16202c;
+      --muted: #5c6878;
       --primary: #0f6cbd;
       --primary-soft: #e8f2fc;
-      --accent: #137333;
-      --accent-soft: #e6f4ea;
+      --ok: #137333;
+      --ok-soft: #e6f4ea;
       --warn: #9a6700;
       --warn-soft: #fff8c5;
       --danger: #b3261e;
       --danger-soft: #fce8e6;
-      --border: #e2e6ec;
+      --border: #dfe5ee;
       --radius: 14px;
     }
     * { box-sizing: border-box; }
@@ -32,23 +32,23 @@
     header {
       background: var(--card);
       border-bottom: 1px solid var(--border);
-      padding: 14px 20px;
+      padding: 14px 18px;
       position: sticky;
       top: 0;
       z-index: 20;
     }
     .header-inner {
-      max-width: 1160px;
+      max-width: 1140px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
     .brand h1 { margin: 0; font-size: 1.2rem; font-weight: 800; }
     .brand p { margin: 2px 0 0; font-size: 0.84rem; color: var(--muted); }
-    .nav-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .nav-group { display: flex; flex-wrap: wrap; gap: 8px; }
     button, .btn {
       border: 1px solid var(--border);
       background: var(--card);
@@ -64,13 +64,14 @@
       gap: 6px;
     }
     button.primary, .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
-    button.success { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button.ok { background: var(--ok); border-color: var(--ok); color: #fff; }
     button.warn { background: var(--warn-soft); border-color: #d4a72c; color: var(--warn); }
     button.danger { background: var(--danger-soft); border-color: #f3c2be; color: var(--danger); }
     button.active { outline: 2px solid var(--primary); background: var(--primary-soft); }
+
     main {
-      max-width: 1160px;
-      margin: 20px auto;
+      max-width: 1140px;
+      margin: 18px auto;
       padding: 0 16px 48px;
       display: grid;
       gap: 18px;
@@ -81,12 +82,30 @@
       border-radius: var(--radius);
       padding: 18px;
     }
-    .panel-title { margin: 0 0 10px; font-size: 1.05rem; font-weight: 700; }
+    .panel-title { margin: 0 0 8px; font-size: 1.05rem; font-weight: 700; }
     .muted { color: var(--muted); font-size: 0.88rem; }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 2.1fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
     .toolbar {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 14px;
     }
     input, select {
@@ -101,65 +120,59 @@
     }
     .toolbar input { flex: 1 1 220px; }
     .toolbar select { width: auto; min-width: 150px; }
-    .quick-add {
+
+    .products-grid {
       display: grid;
-      grid-template-columns: 2fr 1fr 1fr auto;
-      gap: 8px;
-      margin-bottom: 14px;
-      padding: 12px;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-    }
-    @media (max-width: 760px) {
-      .quick-add { grid-template-columns: 1fr; }
-    }
-    .grid-products {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
       gap: 12px;
     }
     .prod-card {
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px;
+      background: #fcfdff;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
-      background: #fcfcfd;
+      gap: 8px;
     }
-    .prod-name { font-weight: 700; font-size: 0.95rem; margin: 0; }
+    .prod-name { margin: 0; font-size: 0.94rem; font-weight: 700; }
     .prod-meta { font-size: 0.78rem; color: var(--muted); }
-    .prod-price { font-weight: 800; color: var(--accent); font-size: 1rem; }
+    .prod-price { font-size: 1rem; font-weight: 800; color: var(--ok); }
     .prod-actions { display: flex; flex-wrap: wrap; gap: 6px; }
-    .badge {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
+
     .policy-box {
       background: #f8fafc;
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
-    .status-box {
+    .policy-box ul { margin: 8px 0 0; padding-right: 18px; }
+    .policy-box li { margin-bottom: 6px; font-size: 0.92rem; }
+
+    .result-box {
+      margin-top: 10px;
       padding: 12px;
       border-radius: 10px;
-      background: var(--accent-soft);
-      color: var(--accent);
+      background: var(--ok-soft);
+      color: var(--ok);
       font-weight: 600;
-      font-size: 0.9rem;
-      margin-top: 10px;
+      font-size: 0.88rem;
       white-space: pre-line;
     }
-    .history-item {
+    .gold-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 12px;
+    }
+    .gold-card {
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 12px;
+      background: #fffdf7;
+    }
+    .snap-item {
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px 12px;
@@ -171,26 +184,6 @@
       gap: 8px;
       background: #fafbfc;
     }
-    .gold-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 12px;
-    }
-    .gold-card {
-      border: 1px dashed #cbd5e1;
-      border-radius: 12px;
-      padding: 12px;
-      background: #fffdf7;
-    }
-    .two-col {
-      display: grid;
-      grid-template-columns: 2.2fr 1fr;
-      gap: 18px;
-      align-items: start;
-    }
-    @media (max-width: 860px) {
-      .two-col { grid-template-columns: 1fr; }
-    }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -199,64 +192,53 @@
     <div class="header-inner">
       <div class="brand">
         <h1>مرصد</h1>
-        <p>تجربة تشغيل سريعة + أرشيف تاريخي للسحبات + تحكم بنقرة واحدة</p>
+        <p>كتالوج توريد وسلة طلب + بوابة مندوب + مكتب السرعة + عروق الذهب</p>
       </div>
-      <div class="nav-actions">
-        <button id="tabCatalogBtn" class="primary active" onclick="switchView('catalog')">الكتالوج والطلب</button>
-        <button id="tabHistoryBtn" onclick="switchView('history')">الأرشيف التاريخي</button>
-        <button id="tabAgentBtn" onclick="switchView('agent')">بوابة المندوب</button>
-        <button id="tabGoldBtn" onclick="switchView('gold')">عروق الذهب</button>
+      <div class="nav-group">
+        <button id="btnCatalog" class="primary active" onclick="showTab('catalog')">الكتالوج والطلب</button>
+        <button id="btnAgent" onclick="showTab('agent')">بوابة المندوب</button>
+        <button id="btnGold" onclick="showTab('gold')">عروق الذهب</button>
+        <button id="btnArchive" onclick="showTab('archive')">اللقطات والسجل</button>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- القسم 1: الكتالوج + أزرار النقرة الواحدة + السلة + مكتب السرعة -->
-    <section id="viewCatalog" class="two-col">
+    <!-- 1. الكتالوج + السلة + مكتب السرعة -->
+    <section id="tabCatalog" class="two-col">
       <div class="panel">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-          <h2 class="panel-title" style="margin:0;">المنتجات والتحكم السريع</h2>
-          <span id="dbStatus" class="badge">جاهز للتجربة</span>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h2 class="panel-title" style="margin:0;">الكتالوج والمنتجات</h2>
+          <span id="dbBadge" class="badge">جاري التحميل...</span>
         </div>
-        <p class="muted" style="margin-top:0;">عدّل السعر، أو أزل منتجاً، أو أضف منتجاً جديداً بنقرة واحدة؛ وكل سحبة/تحديث يُحفظ في الأرشيف التاريخي.</p>
-
-        <!-- إضافة منتج جديد بنقرة واحدة -->
-        <div class="quick-add">
-          <input id="newProdName" type="text" placeholder="اسم المنتج الجديد..." />
-          <input id="newProdPrice" type="number" step="0.01" placeholder="السعر (ر.س)" />
-          <input id="newProdBarcode" type="text" placeholder="الباركود (اختياري)" />
-          <button class="success" onclick="quickAddProduct()">+ إضافة منتج</button>
-        </div>
+        <p class="muted" style="margin-top:4px;">ابحث بالاسم أو الباركود، وأضف الأصناف للسلة. الأسعار استرشادية وفق آخر بيانات معتمدة.</p>
 
         <div class="toolbar">
-          <input id="searchInput" type="text" placeholder="ابحث بالاسم أو الباركود..." oninput="renderProducts()" />
-          <select id="categoryFilter" onchange="renderProducts()">
+          <input id="qInput" type="text" placeholder="ابحث باسم المنتج أو الباركود..." oninput="renderProducts()" />
+          <select id="catSelect" onchange="renderProducts()">
             <option value="ALL">كل الأقسام</option>
           </select>
-          <button onclick="saveSnapshotToHistory('لقطة سريعة من الكتالوج')">حفظ لقطة في التاريخي</button>
+          <button onclick="saveSnapshot('حفظ لقطة سريعة')">حفظ لقطة</button>
         </div>
 
-        <div id="productsGrid" class="grid-products"></div>
+        <div id="productsGrid" class="products-grid"></div>
       </div>
 
       <div style="display:grid; gap:18px;">
-        <!-- سلة الطلب والتواصل مع المندوب -->
         <div class="panel">
-          <h2 class="panel-title">سلة الطلب والمندوب</h2>
-          <div id="cartItems" class="muted">لا توجد أصناف مضافة بعد.</div>
-          <div style="margin-top:12px; font-weight:800; font-size:1rem;">
-            الإجمالي: <span id="cartTotal">0.00</span> ر.س
+          <h2 class="panel-title">قائمة الطلب والمندوب</h2>
+          <div id="cartBox" class="muted">لا توجد أصناف مضافة بعد.</div>
+          <div style="margin-top:10px; font-weight:800;">
+            الإجمالي التقديري: <span id="cartTotal">0.00</span> ر.س
           </div>
 
-          <div style="margin-top:10px;">
-            <label class="muted" style="display:flex; align-items:center; gap:8px; cursor:pointer;">
-              <input id="cashReadyCheck" type="checkbox" style="width:auto;" />
-              <span>تأكيد توفر المبلغ كاش عند الاستلام (وإلا يحق للمندوب الإلغاء فوراً)</span>
-            </label>
-          </div>
+          <label class="muted" style="display:flex; align-items:center; gap:8px; margin-top:10px; cursor:pointer;">
+            <input id="cashCheck" type="checkbox" style="width:auto;" />
+            <span>أؤكد توفر المبلغ كاش عند الاستلام (وإلا يحق للمندوب الإلغاء فوراً)</span>
+          </label>
 
           <div style="margin-top:10px;">
-            <select id="agentSelect">
+            <select id="agentChoice">
               <option value="مندوب متاح #1">مندوب متاح #1</option>
               <option value="مندوب متاح #2">مندوب متاح #2</option>
               <option value="مندوب تنسيق وعمالة">مندوب تنسيق وعمالة</option>
@@ -264,373 +246,350 @@
           </div>
 
           <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="success" style="flex:1;" onclick="prepareDispatchMessage()">تجهيز الطلب للمندوب</button>
-            <button class="danger" onclick="clearCart()">تفريغ</button>
+            <button class="ok" style="flex:1;" onclick="buildOrderMessage()">تجهيز رسالة الطلب</button>
+            <button class="danger" onclick="resetCart()">تفريغ</button>
           </div>
 
-          <div id="dispatchOutput" class="status-box hidden"></div>
+          <div id="orderMsgBox" class="result-box hidden"></div>
         </div>
 
-        <!-- بطاقة مكتب السرعة للخدمات الرقمية -->
         <div class="panel">
-          <span class="badge">خدمة مستقلة</span>
+          <span class="badge">مسار مستقل</span>
           <h2 class="panel-title" style="margin-top:8px;">مكتب السرعة للخدمات الرقمية</h2>
-          <p class="muted">مسار مستقل للخدمات الرقمية عبر واتساب الأستاذ همام، دون خلطه بطلبات الكاش والتوريد.</p>
+          <p class="muted">خدمة رقمية مستقلة تماماً عن طلبات البقالة والكاش.</p>
           <a class="btn primary" target="_blank" rel="noopener"
              href="https://wa.me/966500000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%85%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%B3%D8%B1%D8%B9%D8%A9%20%D9%84%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A%D8%A9">
-            تواصل مع مكتب السرعة (واتساب)
+            تواصل مع مكتب السرعة
           </a>
         </div>
       </div>
     </section>
 
-    <!-- القسم 2: الأرشيف التاريخي للسحبات -->
-    <section id="viewHistory" class="panel hidden">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <h2 class="panel-title" style="margin:0;">القاعدة التاريخية للسحبات</h2>
-        <button class="primary" onclick="saveSnapshotToHistory('حفظ نسخة تاريخية جديدة')">+ حفظ نسخة الآن</button>
-      </div>
-      <p class="muted">كل مرة تحفظ فيها لقطة أو سحبة، تُسجَّل هنا بتاريخها وعدد منتجاتها ويمكنك استعادتها بنقرة واحدة.</p>
-      <div id="historyList" style="margin-top:12px;"></div>
-    </section>
-
-    <!-- القسم 3: بوابة المندوب -->
-    <section id="viewAgent" class="panel hidden">
-      <h2 class="panel-title">بوابة المندوب والسياسة والإلغاء</h2>
+    <!-- 2. بوابة المندوب -->
+    <section id="tabAgent" class="panel hidden">
+      <h2 class="panel-title">بوابة المندوب وسياسة العمل</h2>
       <div class="policy-box">
-        <strong>السياسة المختصرة عند الدخول:</strong>
-        <ul style="margin:8px 0 0; padding-right:18px;">
-          <li>وفّر الطلب، خذ نسبتك بوضوح، وسلّم صافي الكاش المستحق في الموعد المحدد.</li>
-          <li>شغّل مخك ونسّق مع عمالة أخرى لتكبير حجم الطلبات وزيادة الربح لك ولهم.</li>
-          <li>إذا لم يكن المبلغ متوفراً، يحق لك إلغاء الطلب بوضوح ومباشرة دون حرج.</li>
+        <strong>السياسة المختصرة:</strong>
+        <ul>
+          <li>وفّر الطلب، خذ نسبتك المتفق عليها بوضوح، وسلّم صافي الكاش في الموعد المحدد.</li>
+          <li>شغّل عقلك ونسّق مع عمالة أخرى لتكبير حجم الطلبات ورفع الربح لك ولهم دون إزعاج أو تعقيد.</li>
+          <li>إذا لم يتوفر المبلغ عند الاستلام، يحق لك إلغاء الطلب بوضوح ومباشرة بلا حرج.</li>
           <li>لا تُعرض بيانات المالك الخاصة في الواجهة.</li>
         </ul>
         <label style="display:flex; align-items:center; gap:8px; margin-top:10px; cursor:pointer; font-weight:700;">
-          <input id="agreePolicyCheck" type="checkbox" style="width:auto;" onchange="toggleAgentWorkspace()" />
-          <span>أوافق على السياسة وأفتح شاشة المندوب</span>
+          <input id="policyAgree" type="checkbox" style="width:auto;" onchange="toggleAgentBox()" />
+          <span>أوافق على السياسة وأفتح أدوات المندوب</span>
         </label>
       </div>
 
-      <div id="agentWorkspace" class="hidden">
-        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:12px;">
+      <div id="agentBox" class="hidden">
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:10px;">
           <div>
-            <label class="muted">رمز المندوب:</label>
-            <input id="agentCodeInput" type="text" placeholder="مثال: D-01" />
+            <label class="muted">رمز / اسم المندوب:</label>
+            <input id="agentCode" type="text" placeholder="مثال: مندوب-1" />
           </div>
           <div>
-            <label class="muted">إجمالي الطلب (ر.س):</label>
-            <input id="orderAmountInput" type="number" step="0.01" placeholder="0.00" oninput="calcAgentNet()" />
+            <label class="muted">مبلغ الطلب (ر.س):</label>
+            <input id="agentAmt" type="number" step="0.01" placeholder="0.00" oninput="calcSplit()" />
           </div>
           <div>
             <label class="muted">نسبة المندوب (%):</label>
-            <input id="agentCommissionInput" type="number" step="0.1" value="10" oninput="calcAgentNet()" />
+            <input id="agentPct" type="number" step="0.1" value="10" oninput="calcSplit()" />
           </div>
         </div>
 
-        <div class="status-box">
-          نسبة المندوب: <strong id="commValue">0.00</strong> ر.س | الصافي المستحق: <strong id="netCashValue">0.00</strong> ر.س
+        <div class="result-box">
+          نسبة المندوب: <strong id="splitComm">0.00</strong> ر.س | الصافي المستحق: <strong id="splitNet">0.00</strong> ر.س
         </div>
 
         <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:8px;">
-          <button class="primary" onclick="agentAction('رد: أستلم وأوفّر الطلب')">أستلم وأوفّر</button>
-          <button class="success" onclick="agentAction('تم التوفير وتجهيز الكاش')">تم التوفير</button>
-          <button class="danger" onclick="agentAction('إلغاء الطلب: المبلغ غير متوفر')">إلغاء (المبلغ غير متوفر)</button>
+          <button class="primary" onclick="logAgentStatus('استلمت الطلب وجاري التوفير')">استلمت الطلب</button>
+          <button class="ok" onclick="logAgentStatus('تم التوفير وتجهيز تسليم الكاش')">تم التوفير</button>
+          <button class="danger" onclick="logAgentStatus('إلغاء الطلب: المبلغ غير متوفر')">إلغاء (المبلغ غير متوفر)</button>
         </div>
-        <div id="agentLog" class="status-box hidden"></div>
+
+        <div id="agentStatusLog" class="result-box hidden"></div>
       </div>
     </section>
 
-    <!-- القسم 4: عروق الذهب -->
-    <section id="viewGold" class="panel hidden">
-      <h2 class="panel-title">عروق الذهب — مساحة مرنة للأفكار والمنتجات المختارة</h2>
-      <p class="muted">مساحة جاهزة لإضافة الأفكار والمنتجات والروابط التي تلتقطها لاحقاً دون إرباك الكتالوج الأساسي.</p>
-      <div id="goldGrid" class="gold-grid"></div>
+    <!-- 3. عروق الذهب -->
+    <section id="tabGold" class="panel hidden">
+      <h2 class="panel-title">عروق الذهب — صندوق الأفكار والمنتجات المختارة</h2>
+      <p class="muted">مساحة مستقلة لالتقاط الأفكار والمنتجات والروابط الجديدة دون إدخالها في كتالوج التوريد اليومي إلا بعد مراجعة واختبار.</p>
+      <div id="goldList" class="gold-grid"></div>
+    </section>
+
+    <!-- 4. اللقطات والسجل التاريخي -->
+    <section id="tabArchive" class="panel hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h2 class="panel-title" style="margin:0;">سجل اللقطات والنسخ المحفوظة</h2>
+        <button class="primary" onclick="saveSnapshot('حفظ لقطة يدوية')">+ حفظ لقطة الآن</button>
+      </div>
+      <p class="muted">يحفظ لقطات سريعة للبيانات أثناء التجربة للرجوع إليها بسهولة دون التأثير على المستودع الأول.</p>
+      <div id="snapList" style="margin-top:10px;"></div>
     </section>
   </main>
 
   <script>
-    const CFG = {
+    const CONFIG = {
       supabaseUrl: "",
       supabaseKey: "",
       table: "marsad_products_v3",
-      historyKey: "marsad_history_snapshots_v1"
+      snapStorageKey: "marsad_v2_snapshots_v1"
     };
 
-    const GOLD_ITEMS = [
-      { title: "عرق ذهب #1", note: "مساحة مخصصة لإضافة فكرة أو منتج أو رابط جديد لاحقاً.", tag: "مرن" },
-      { title: "عرق ذهب #2", note: "مفصولة عن الكتالوج اليومي للحفاظ على بساطة التشغيل.", tag: "جاهز للإضافة" }
+    const GOLD_BOX = [
+      { title: "عرق ذهب #1", note: "مساحة مخصصة لإضافة فكرة أو منتج أو رابط جديد عند الرغبة.", tag: "صندوق التقاط" },
+      { title: "عرق ذهب #2", note: "مفصولة عن طلبات التوريد اليومية للحفاظ على البساطة.", tag: "مؤجل للمراجعة" }
     ];
 
-    let products = [
-      { id: "p1", name: "حليب طازج كامل الدسم 1 لتر", price: 7.5, barcode: "6281001001", category: "ألبان" },
-      { id: "p2", name: "زيت نباتي للطبخ 1.5 لتر", price: 19.0, barcode: "6281001002", category: "زيوت" },
-      { id: "p3", name: "سكر ناعم 2 كجم", price: 11.0, barcode: "6281001003", category: "أساسيات" }
+    let items = [
+      { id: "item-1", name: "حليب طازج كامل الدسم 1 لتر", price: 7.5, barcode: "6281001001", category: "ألبان" },
+      { id: "item-2", name: "زيت نباتي للطبخ 1.5 لتر", price: 19.0, barcode: "6281001002", category: "زيوت" },
+      { id: "item-3", name: "سكر ناعم 2 كجم", price: 11.0, barcode: "6281001003", category: "أساسيات" }
     ];
-    let cart = [];
+    let bag = [];
 
-    function switchView(view) {
-      const map = {
-        catalog: ["viewCatalog", "tabCatalogBtn"],
-        history: ["viewHistory", "tabHistoryBtn"],
-        agent: ["viewAgent", "tabAgentBtn"],
-        gold: ["viewGold", "tabGoldBtn"]
+    function showTab(tab) {
+      const pairs = {
+        catalog: ["tabCatalog", "btnCatalog"],
+        agent: ["tabAgent", "btnAgent"],
+        gold: ["tabGold", "btnGold"],
+        archive: ["tabArchive", "btnArchive"]
       };
-      Object.entries(map).forEach(([k, [secId, btnId]]) => {
-        document.getElementById(secId).classList.toggle("hidden", k !== view);
-        document.getElementById(btnId).classList.toggle("active", k === view);
+      Object.entries(pairs).forEach(([key, [secId, btnId]]) => {
+        document.getElementById(secId).classList.toggle("hidden", key !== tab);
+        document.getElementById(btnId).classList.toggle("active", key === tab);
       });
-      if (view === "history") renderHistory();
+      if (tab === "archive") renderSnapshots();
     }
 
-    async function tryLoadSupabaseIfConfigured() {
-      const statusEl = document.getElementById("dbStatus");
-      if (!CFG.supabaseUrl || !CFG.supabaseKey) {
-        statusEl.textContent = "وضع تجربة سريع (بيانات محلية جاهزة)";
+    async function initCatalog() {
+      const badge = document.getElementById("dbBadge");
+      if (!CONFIG.supabaseUrl || !CONFIG.supabaseKey) {
+        badge.textContent = "وضع اختبار سريع (بيانات جاهزة)";
         return;
       }
       try {
-        const url = `${CFG.supabaseUrl}/rest/v1/${CFG.table}?select=*&limit=200`;
+        const url = `${CONFIG.supabaseUrl}/rest/v1/${CONFIG.table}?select=*&limit=200`;
         const res = await fetch(url, {
-          headers: { apikey: CFG.supabaseKey, Authorization: `Bearer ${CFG.supabaseKey}` }
+          headers: { apikey: CONFIG.supabaseKey, Authorization: `Bearer ${CONFIG.supabaseKey}` }
         });
         if (!res.ok) throw new Error(res.status);
-        const rows = await res.json();
-        if (Array.isArray(rows) && rows.length) {
-          products = rows.map((r, i) => ({
-            id: r.id ?? `sb_${i}`,
-            name: r.name || r.title || "صنف",
-            price: Number(r.price || 0),
-            barcode: r.barcode || r.sku || "—",
-            category: r.category || r.section || "عام"
+        const data = await res.json();
+        if (Array.isArray(data) && data.length) {
+          items = data.map((row, idx) => ({
+            id: row.id ?? `sb_${idx}`,
+            name: row.name || row.title || "صنف",
+            price: Number(row.price || 0),
+            barcode: row.barcode || row.sku || "—",
+            category: row.category || row.section || "عام"
           }));
-          statusEl.textContent = `متصل بـ ${CFG.table} (${products.length} صنف)`;
-          saveSnapshotToHistory(`سحب تلقائي من ${CFG.table}`);
+          badge.textContent = `متصل (${items.length} صنف)`;
+          saveSnapshot(`قراءة من ${CONFIG.table}`);
         }
-      } catch (e) {
-        statusEl.textContent = "وضع تجربة محلي (تعذر الاتصال المباشر الآن)";
+      } catch (err) {
+        badge.textContent = "وضع اختبار محلي";
       }
     }
 
-    function populateCategories() {
-      const sel = document.getElementById("categoryFilter");
-      const current = sel.value;
-      const cats = [...new Set(products.map(p => p.category || "عام"))];
+    function fillCategories() {
+      const sel = document.getElementById("catSelect");
+      const prev = sel.value;
+      const cats = [...new Set(items.map(i => i.category || "عام"))];
       sel.innerHTML = `<option value="ALL">كل الأقسام</option>` + cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
-      if ([...sel.options].some(o => o.value === current)) sel.value = current;
+      if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
     }
 
     function renderProducts() {
-      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
-      const cat = document.getElementById("categoryFilter").value;
+      const q = (document.getElementById("qInput").value || "").trim().toLowerCase();
+      const cat = document.getElementById("catSelect").value;
       const grid = document.getElementById("productsGrid");
 
-      const list = products.filter(p => {
-        const matchQ = !q || String(p.name).toLowerCase().includes(q) || String(p.barcode).toLowerCase().includes(q);
-        const matchCat = cat === "ALL" || (p.category || "عام") === cat;
-        return matchQ && matchCat;
+      const list = items.filter(i => {
+        const hitQ = !q || String(i.name).toLowerCase().includes(q) || String(i.barcode).toLowerCase().includes(q);
+        const hitCat = cat === "ALL" || (i.category || "عام") === cat;
+        return hitQ && hitCat;
       });
 
       if (!list.length) {
-        grid.innerHTML = `<p class="muted">لا توجد منتجات معروضة حالياً.</p>`;
+        grid.innerHTML = `<p class="muted">لا توجد أصناف مطابقة.</p>`;
         return;
       }
 
-      grid.innerHTML = list.map(p => `
+      grid.innerHTML = list.map(i => `
         <div class="prod-card">
           <div>
-            <p class="prod-name">${esc(p.name)}</p>
-            <div class="prod-meta">قسم: ${esc(p.category || "عام")} | باركود: ${esc(String(p.barcode || "—"))}</div>
+            <p class="prod-name">${esc(i.name)}</p>
+            <div class="prod-meta">القسم: ${esc(i.category || "عام")} | باركود: ${esc(String(i.barcode || "—"))}</div>
           </div>
-          <div class="prod-price">${Number(p.price).toFixed(2)} ر.س</div>
+          <div class="prod-price">${Number(i.price).toFixed(2)} ر.س</div>
           <div class="prod-actions">
-            <button class="primary" onclick="addToCart('${esc(String(p.id))}')">+ سلة</button>
-            <button class="warn" onclick="quickEditPrice('${esc(String(p.id))}')">تعديل السعر</button>
-            <button class="danger" onclick="quickRemoveProduct('${esc(String(p.id))}')">إزالة</button>
+            <button class="primary" onclick="addItem('${esc(String(i.id))}')">+ إضافة للسلة</button>
+            <button class="warn" onclick="editPriceOneClick('${esc(String(i.id))}')">تعديل السعر</button>
+            <button class="danger" onclick="removeItemOneClick('${esc(String(i.id))}')">حذف</button>
           </div>
         </div>
       `).join("");
     }
 
-    function quickAddProduct() {
-      const nameInput = document.getElementById("newProdName");
-      const priceInput = document.getElementById("newProdPrice");
-      const barcodeInput = document.getElementById("newProdBarcode");
-      const name = nameInput.value.trim();
-      const price = parseFloat(priceInput.value);
-      const barcode = barcodeInput.value.trim() || "—";
-
-      if (!name || isNaN(price) || price < 0) return;
-      products.unshift({
-        id: "p_" + Date.now(),
-        name,
-        price,
-        barcode,
-        category: "عام"
-      });
-      nameInput.value = "";
-      priceInput.value = "";
-      barcodeInput.value = "";
-      populateCategories();
+    function editPriceOneClick(id) {
+      const target = items.find(i => String(i.id) === String(id));
+      if (!target) return;
+      const next = prompt(`السعر الجديد لـ (${target.name}):`, String(target.price));
+      if (next === null) return;
+      const val = parseFloat(next);
+      if (isNaN(val) || val < 0) return;
+      target.price = val;
       renderProducts();
-      saveSnapshotToHistory(`إضافة منتج: ${name}`);
+      renderBag();
+      saveSnapshot(`تعديل سعر: ${target.name} (${val.toFixed(2)})`);
     }
 
-    function quickEditPrice(id) {
-      const item = products.find(p => String(p.id) === String(id));
-      if (!item) return;
-      const nextVal = prompt(`أدخل السعر الجديد للمنتج (${item.name}):`, String(item.price));
-      if (nextVal === null) return;
-      const num = parseFloat(nextVal);
-      if (isNaN(num) || num < 0) return;
-      item.price = num;
+    function removeItemOneClick(id) {
+      const target = items.find(i => String(i.id) === String(id));
+      const title = target ? target.name : id;
+      items = items.filter(i => String(i.id) !== String(id));
+      bag = bag.filter(b => String(b.id) !== String(id));
+      fillCategories();
       renderProducts();
-      renderCart();
-      saveSnapshotToHistory(`تعديل سعر: ${item.name} إلى ${num.toFixed(2)}`);
+      renderBag();
+      saveSnapshot(`حذف صنف: ${title}`);
     }
 
-    function quickRemoveProduct(id) {
-      const item = products.find(p => String(p.id) === String(id));
-      const label = item ? item.name : id;
-      products = products.filter(p => String(p.id) !== String(id));
-      cart = cart.filter(c => String(c.id) !== String(id));
-      populateCategories();
-      renderProducts();
-      renderCart();
-      saveSnapshotToHistory(`إزالة منتج: ${label}`);
-    }
-
-    function addToCart(id) {
-      const prod = products.find(p => String(p.id) === String(id));
+    function addItem(id) {
+      const prod = items.find(i => String(i.id) === String(id));
       if (!prod) return;
-      const found = cart.find(c => String(c.id) === String(id));
-      if (found) found.qty += 1;
-      else cart.push({ id: prod.id, name: prod.name, price: Number(prod.price), qty: 1 });
-      renderCart();
+      const existing = bag.find(b => String(b.id) === String(id));
+      if (existing) existing.qty += 1;
+      else bag.push({ id: prod.id, name: prod.name, price: Number(prod.price), qty: 1 });
+      renderBag();
     }
 
-    function clearCart() {
-      cart = [];
-      renderCart();
-      const out = document.getElementById("dispatchOutput");
-      out.classList.add("hidden");
-      out.textContent = "";
+    function resetCart() {
+      bag = [];
+      renderBag();
+      const box = document.getElementById("orderMsgBox");
+      box.classList.add("hidden");
+      box.textContent = "";
     }
 
-    function renderCart() {
-      const box = document.getElementById("cartItems");
+    function renderBag() {
+      const box = document.getElementById("cartBox");
       const totalEl = document.getElementById("cartTotal");
-      if (!cart.length) {
+      if (!bag.length) {
         box.innerHTML = `<span class="muted">لا توجد أصناف مضافة بعد.</span>`;
         totalEl.textContent = "0.00";
-        document.getElementById("orderAmountInput").value = "";
-        calcAgentNet();
+        document.getElementById("agentAmt").value = "";
+        calcSplit();
         return;
       }
-      let total = 0;
-      box.innerHTML = cart.map(i => {
-        const sub = i.price * i.qty;
-        total += sub;
+      let sum = 0;
+      box.innerHTML = bag.map(b => {
+        const line = b.price * b.qty;
+        sum += line;
         return `<div style="display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px dashed var(--border);">
-          <span>${esc(i.name)} × ${i.qty}</span>
-          <strong>${sub.toFixed(2)} ر.س</strong>
+          <span>${esc(b.name)} × ${b.qty}</span>
+          <strong>${line.toFixed(2)} ر.س</strong>
         </div>`;
       }).join("");
-      totalEl.textContent = total.toFixed(2);
-      document.getElementById("orderAmountInput").value = total.toFixed(2);
-      calcAgentNet();
+      totalEl.textContent = sum.toFixed(2);
+      document.getElementById("agentAmt").value = sum.toFixed(2);
+      calcSplit();
     }
 
-    function prepareDispatchMessage() {
-      const out = document.getElementById("dispatchOutput");
-      out.classList.remove("hidden");
-      if (!cart.length) {
-        out.textContent = "أضف منتجاً واحداً على الأقل أولاً.";
+    function buildOrderMessage() {
+      const box = document.getElementById("orderMsgBox");
+      box.classList.remove("hidden");
+      if (!bag.length) {
+        box.textContent = "أضف صنفاً واحداً على الأقل أولاً.";
         return;
       }
-      if (!document.getElementById("cashReadyCheck").checked) {
-        out.textContent = "يرجى تأكيد توفر الكاش عند الاستلام، أو الإلغاء بوضوح عند عدم توفره.";
+      if (!document.getElementById("cashCheck").checked) {
+        box.textContent = "يرجى تأكيد توفر الكاش عند الاستلام، أو الإلغاء بوضوح عند عدم توفره.";
         return;
       }
-      const agent = document.getElementById("agentSelect").value;
-      const total = cart.reduce((s, i) => s + i.price * i.qty, 0).toFixed(2);
-      const lines = cart.map(i => `• ${i.name} (${i.qty}) = ${(i.price * i.qty).toFixed(2)} ر.س`).join("\n");
-      out.textContent = `رسالة جاهزة لـ (${agent}) — الإجمالي ${total} ر.س:\n${lines}`;
+      const agent = document.getElementById("agentChoice").value;
+      const total = bag.reduce((s, b) => s + b.price * b.qty, 0).toFixed(2);
+      const lines = bag.map(b => `• ${b.name} (${b.qty}) = ${(b.price * b.qty).toFixed(2)} ر.س`).join("\n");
+      box.textContent = `رسالة جاهزة لـ (${agent}) — الإجمالي ${total} ر.س:\n${lines}`;
     }
 
-    function saveSnapshotToHistory(reason) {
-      const raw = localStorage.getItem(CFG.historyKey);
-      const list = raw ? JSON.parse(raw) : [];
-      list.unshift({
-        id: "snap_" + Date.now(),
-        time: new Date().toLocaleString("ar-SA"),
-        reason,
-        count: products.length,
-        items: JSON.parse(JSON.stringify(products))
-      });
-      localStorage.setItem(CFG.historyKey, JSON.stringify(list.slice(0, 30)));
+    function toggleAgentBox() {
+      const agreed = document.getElementById("policyAgree").checked;
+      document.getElementById("agentBox").classList.toggle("hidden", !agreed);
+      calcSplit();
     }
 
-    function renderHistory() {
-      const container = document.getElementById("historyList");
-      const raw = localStorage.getItem(CFG.historyKey);
-      const list = raw ? JSON.parse(raw) : [];
-      if (!list.length) {
-        container.innerHTML = `<p class="muted">لا توجد نسخ محفوظة في الأرشيف التاريخي بعد.</p>`;
-        return;
-      }
-      container.innerHTML = list.map((snap, idx) => `
-        <div class="history-item">
-          <div>
-            <strong>${esc(snap.reason || "لقطة محفوظة")}</strong><br/>
-            <span class="muted">${esc(snap.time)} — عدد الأصناف: ${Number(snap.count || 0)}</span>
-          </div>
-          <button class="primary" onclick="restoreSnapshot(${idx})">استعادة هذه النسخة</button>
-        </div>
-      `).join("");
-    }
-
-    function restoreSnapshot(idx) {
-      const raw = localStorage.getItem(CFG.historyKey);
-      const list = raw ? JSON.parse(raw) : [];
-      const snap = list[idx];
-      if (!snap || !Array.isArray(snap.items)) return;
-      products = JSON.parse(JSON.stringify(snap.items));
-      populateCategories();
-      renderProducts();
-      switchView("catalog");
-    }
-
-    function toggleAgentWorkspace() {
-      const ok = document.getElementById("agreePolicyCheck").checked;
-      document.getElementById("agentWorkspace").classList.toggle("hidden", !ok);
-      calcAgentNet();
-    }
-
-    function calcAgentNet() {
-      const amt = parseFloat(document.getElementById("orderAmountInput").value) || 0;
-      const pct = parseFloat(document.getElementById("agentCommissionInput").value) || 0;
+    function calcSplit() {
+      const amt = parseFloat(document.getElementById("agentAmt").value) || 0;
+      const pct = parseFloat(document.getElementById("agentPct").value) || 0;
       const comm = amt * (pct / 100);
       const net = Math.max(0, amt - comm);
-      document.getElementById("commValue").textContent = comm.toFixed(2);
-      document.getElementById("netCashValue").textContent = net.toFixed(2);
+      document.getElementById("splitComm").textContent = comm.toFixed(2);
+      document.getElementById("splitNet").textContent = net.toFixed(2);
     }
 
-    function agentAction(msg) {
-      const code = (document.getElementById("agentCodeInput").value || "مندوب").trim();
-      const net = document.getElementById("netCashValue").textContent;
-      const log = document.getElementById("agentLog");
+    function logAgentStatus(text) {
+      const code = (document.getElementById("agentCode").value || "مندوب").trim();
+      const net = document.getElementById("splitNet").textContent;
+      const log = document.getElementById("agentStatusLog");
       log.classList.remove("hidden");
-      log.textContent = `[${code}] ${msg} — الصافي المرجعي: ${net} ر.س`;
+      log.textContent = `[${code}] ${text} | الصافي المرجعي: ${net} ر.س`;
     }
 
     function renderGold() {
-      document.getElementById("goldGrid").innerHTML = GOLD_ITEMS.map(g => `
+      document.getElementById("goldList").innerHTML = GOLD_BOX.map(g => `
         <div class="gold-card">
           <span class="badge">${esc(g.tag)}</span>
           <h3 style="margin:8px 0 6px; font-size:0.98rem;">${esc(g.title)}</h3>
           <p class="muted" style="margin:0;">${esc(g.note)}</p>
         </div>
       `).join("");
+    }
+
+    function saveSnapshot(label) {
+      const raw = localStorage.getItem(CONFIG.snapStorageKey);
+      const arr = raw ? JSON.parse(raw) : [];
+      arr.unshift({
+        id: "snap_" + Date.now(),
+        time: new Date().toLocaleString("ar-SA"),
+        label,
+        count: items.length,
+        data: JSON.parse(JSON.stringify(items))
+      });
+      localStorage.setItem(CONFIG.snapStorageKey, JSON.stringify(arr.slice(0, 25)));
+    }
+
+    function renderSnapshots() {
+      const wrap = document.getElementById("snapList");
+      const raw = localStorage.getItem(CONFIG.snapStorageKey);
+      const arr = raw ? JSON.parse(raw) : [];
+      if (!arr.length) {
+        wrap.innerHTML = `<p class="muted">لا توجد لقطات محفوظة بعد.</p>`;
+        return;
+      }
+      wrap.innerHTML = arr.map((s, idx) => `
+        <div class="snap-item">
+          <div>
+            <strong>${esc(s.label || "لقطة")}</strong><br/>
+            <span class="muted">${esc(s.time)} — الأصناف: ${Number(s.count || 0)}</span>
+          </div>
+          <button class="primary" onclick="loadSnapshot(${idx})">استعادة</button>
+        </div>
+      `).join("");
+    }
+
+    function loadSnapshot(idx) {
+      const raw = localStorage.getItem(CONFIG.snapStorageKey);
+      const arr = raw ? JSON.parse(raw) : [];
+      const snap = arr[idx];
+      if (!snap || !Array.isArray(snap.data)) return;
+      items = JSON.parse(JSON.stringify(snap.data));
+      fillCategories();
+      renderProducts();
+      renderBag();
+      showTab("catalog");
     }
 
     function esc(s) {
@@ -641,11 +600,11 @@
         .replace(/"/g, "&quot;");
     }
 
-    populateCategories();
+    fillCategories();
     renderProducts();
     renderGold();
-    saveSnapshotToHistory("بداية الجلسة التجريبية");
-    tryLoadSupabaseIfConfigured();
+    saveSnapshot("بداية الاختبار");
+    initCatalog();
   </script>
 </body>
 </html>
